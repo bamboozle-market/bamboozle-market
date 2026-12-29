@@ -1,55 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="Bamboozle Market" />
-<meta property="og:description" content="BlockSpin Cash Moneydrops • Dropping on your Main • Trade with RPGs & Anacondas" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://bamboozle-market.github.io/bamboozle-market/" />
-<meta property="og:image" content="https://bamboozle-market.github.io/bamboozle-market/logo.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://bamboozle-market.github.io/bamboozle-market/logo.png" />
-<meta name="theme-color" content="#10b981" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bamboozle Market — BlockSpin Cash Item Trades | Dropping on your Main</title>
+  <title>Bamboozle Market — BlockSpin Cash Moneydrops</title>
+  <meta property="og:title" content="Bamboozle Market" />
+  <meta property="og:description" content="BlockSpin Cash Moneydrops • Dropping on your Main • Trade with RPGs, Anacondas & Apple Pay" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bamboozle-market.github.io/bamboozle-market/" />
+  <meta property="og:image" content="https://bamboozle-market.github.io/bamboozle-market/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bamboozle-market.github.io/bamboozle-market/logo.png" />
+  <meta name="theme-color" content="#10b981" />
+
   <style>
     :root {
       --bg: #09090b;
-      --card: #111114;
-      --card-hover: #18181d;
+      --surface: #111114;
+      --surface-2: #18181b;
       --border: #27272a;
-      --border-light: #3f3f46;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --dim: #71717a;
       --emerald: #10b981;
       --emerald-hover: #34d399;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.45);
-      --danger: #fb7185;
-      --amber: #fbbf24;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       font-family: var(--sans);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 84px;
     }
 
     button, input {
@@ -68,43 +61,20 @@
       display: none !important;
     }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 300;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--emerald-border);
-      background: #111114;
-      color: #6ee7b7;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-      pointer-events: none;
-    }
-
-    .toast.show {
-      display: flex;
-    }
-
     /* Header */
-    .header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(9, 9, 11, 0.94);
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .header-inner {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -112,39 +82,66 @@
     }
 
     .brand {
-      display: inline-flex;
-      flex-direction: column;
+      display: flex;
       align-items: center;
+      gap: 12px;
       text-decoration: none;
-      line-height: 1;
-    }
-
-    .brand-svg {
-      width: 64px;
-      height: 36px;
-      display: block;
-    }
-
-    .brand-text {
-      margin-top: 4px;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
       color: var(--text);
     }
 
-    .live-badge {
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--emerald-border);
+      background: var(--surface-2);
+    }
+
+    .brand-fallback {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-hover);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-total {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--emerald-border);
       background: var(--emerald-soft);
       color: #6ee7b7;
       font-size: 12px;
       font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .header-total:hover {
+      background: rgba(16, 185, 129, 0.22);
     }
 
     .dot {
@@ -161,684 +158,203 @@
       50% { opacity: 0.4; }
     }
 
-    .header-total {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--emerald);
-      color: #09090b;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .header-total:hover {
-      background: var(--emerald-hover);
-    }
-
-    /* Main Layout */
-    .main {
-      flex: 1;
-      width: 100%;
-      max-width: 1120px;
+    /* Container */
+    .container {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 24px 16px 40px;
-    }
-
-    .mobile-badge {
-      display: none;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .left {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      padding: 36px 20px 24px;
     }
 
     /* Hero */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
       margin-bottom: 12px;
     }
 
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: var(--bg);
+    .hero h1 span {
+      color: var(--emerald);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
       color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .tag-emerald {
-      border-color: var(--emerald-border);
-      background: var(--emerald-soft);
-      color: var(--emerald-hover);
-    }
-
-    .hero-title {
-      margin: 0 0 8px;
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .hero-sub {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Step Headings */
-    .step-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .step-head-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--emerald);
-      color: #09090b;
-      font-size: 13px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .step-note {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--emerald-hover);
-    }
-
-    /* Package Grid */
-    .pkg-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .pkg-card {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .pkg-card:hover {
-      border-color: #52525b;
-      background: var(--card-hover);
-    }
-
-    .pkg-card.active {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
-    }
-
-    .pkg-card.span-2 {
-      grid-column: span 2;
-    }
-
-    .pkg-name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pkg-name {
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .pkg-badge {
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .pkg-badge-best {
-      border-color: var(--emerald-border);
-      background: var(--emerald);
-      color: #09090b;
-    }
-
-    .pkg-meta {
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .pkg-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .pkg-price {
-      display: block;
-      font-family: var(--mono);
       font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
     }
 
-    .pkg-card.active .pkg-price {
-      color: var(--emerald-hover);
-    }
-
-    .pkg-drop {
-      display: block;
-      font-size: 10px;
-      color: var(--dim);
-    }
-
-    .pkg-card.active .pkg-drop {
-      color: #a7f3d0;
-    }
-
-    .pkg-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid var(--border-light);
-      background: var(--card);
-      color: transparent;
+    /* Payment Switch */
+    .section-title {
       font-size: 13px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    .pkg-card.active .pkg-check {
-      border-color: var(--emerald-hover);
-      background: var(--emerald);
-      color: #09090b;
+    .payment-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
     }
 
-    /* Quantity Stepper */
-    .qty-bar {
-      margin-top: 14px;
+    .pay-btn {
       padding: 14px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .qty-title {
+    .pay-btn strong {
       display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #d4d4d8;
+      font-size: 14px;
+      margin-bottom: 2px;
     }
 
-    .qty-sub {
+    .pay-btn span {
       display: block;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .qty-controls {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      background: var(--card);
+    .pay-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
     }
 
-    .qty-btn {
-      width: 36px;
-      height: 36px;
+    /* Grid */
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #3f3f46;
+      transform: translateY(-2px);
+    }
+
+    .card.selected {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pkg-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .pkg-tag.popular {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border-color: var(--emerald-border);
+    }
+
+    .pkg-cash {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .pkg-rate {
+      font-size: 13px;
+      color: var(--emerald-hover);
+      font-weight: 600;
+    }
+
+    .pkg-desc {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 32px;
       border: none;
       border-radius: 8px;
       background: transparent;
-      color: #ffffff;
+      color: var(--text);
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 600;
+      transition: background 0.12s ease;
     }
 
-    .qty-btn:hover {
+    .step-btn:hover {
       background: #27272a;
     }
 
-    .qty-val {
-      width: 40px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    /* Step 2: Item Selector Only */
-    .items-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .item-btn {
-      padding: 18px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      text-align: center;
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .item-btn:hover:not(:disabled) {
-      border-color: #52525b;
-      background: var(--card-hover);
-    }
-
-    .item-btn.active {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
-    }
-
-    .item-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      border-color: #1c1c22;
-    }
-
-    .item-title {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .item-btn.active .item-title {
-      color: #6ee7b7;
-    }
-
-    .item-sub {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .item-sub.warn {
-      color: var(--amber);
-      font-weight: 700;
-    }
-
-    /* Step 3: Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #d4d4d8;
-    }
-
-    .req {
-      font-size: 10px;
-      color: var(--emerald-hover);
-    }
-
-    .input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: #ffffff;
+    .step-qty {
       font-size: 14px;
-      outline: none;
-    }
-
-    .input:focus {
-      border-color: var(--emerald);
-    }
-
-    .input.err {
-      border-color: var(--danger);
-    }
-
-    .err-text {
-      margin: 6px 0 0;
-      font-size: 11px;
       font-weight: 700;
-      color: var(--danger);
+      min-width: 28px;
+      text-align: center;
     }
 
-    .check-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 12px;
-      color: #d4d4d8;
-      cursor: pointer;
-    }
-
-    .check-label input {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: var(--emerald);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Sticky Summary */
+    /* Summary Bar */
     .summary {
-      position: sticky;
-      top: 84px;
-    }
-
-    .summary-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .summary-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .stock-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--emerald-border);
-      background: var(--emerald-soft);
-      color: var(--emerald-hover);
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .sum-rows {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      font-size: 13px;
-    }
-
-    .sum-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sum-k {
-      color: var(--dim);
-    }
-
-    .sum-v {
-      font-weight: 700;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .sum-v.emerald {
-      color: var(--emerald-hover);
-    }
-
-    .sum-total {
-      margin-top: 6px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .sum-total-val {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--emerald-hover);
-    }
-
-    .cta-btn {
-      width: 100%;
-      margin-top: 18px;
-      padding: 15px 18px;
-      border: none;
-      border-radius: 12px;
-      background: var(--emerald);
-      color: #09090b;
-      font-size: 14px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.25);
-    }
-
-    .cta-btn:hover {
-      background: var(--emerald-hover);
-    }
-
-    .sum-notes {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Info Sections: How It Works & FAQ */
-    .info-section {
-      margin-top: 28px;
-    }
-
-    .section-heading {
-      margin: 0 0 16px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .how-card {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .how-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald-hover);
-      font-size: 12px;
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .how-title {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .how-desc {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      overflow: hidden;
-    }
-
-    .faq-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .faq-btn:hover {
-      background: var(--card-hover);
-    }
-
-    .faq-icon {
-      font-family: var(--mono);
-      font-size: 16px;
-      color: var(--emerald-hover);
-      flex-shrink: 0;
-    }
-
-    .faq-body {
-      display: none;
-      padding: 12px 16px 14px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid #1f1f24;
-    }
-
-    .faq-item.open .faq-body {
-      display: block;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      margin-top: 40px;
-    }
-
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 16px;
+      border-radius: 16px;
+      padding: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -846,871 +362,479 @@
       gap: 16px;
     }
 
-    .footer-sub {
-      margin: 8px 0 0;
-      font-size: 11px;
-      color: var(--dim);
-    }
-
-    /* Modal Overlay */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: none;
-      pointer-events: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.84);
-    }
-
-    .overlay.open {
-      display: flex;
-      pointer-events: auto;
-    }
-
-    .modal-wrap {
-      width: 100%;
-      max-width: 450px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    /* Screenshot-Ready Receipt Modal */
-    .receipt-box {
-      background: var(--card);
-      border: 2px solid var(--emerald-border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-
-    .receipt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px dashed var(--border-light);
-    }
-
-    .receipt-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--emerald-border);
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .receipt-time {
+    .summary-info strong {
       display: block;
-      margin-top: 4px;
-      font-family: var(--mono);
-      font-size: 10px;
+      font-size: 18px;
+    }
+
+    .summary-info span {
+      display: block;
+      font-size: 13px;
       color: var(--muted);
     }
 
-    .receipt-id-card {
-      margin: 14px 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+    .actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .receipt-id-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .receipt-id {
-      font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--emerald-hover);
-    }
-
-    .mini-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      background: var(--card);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--emerald);
-      color: #6ee7b7;
-    }
-
-    .receipt-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12px;
-    }
-
-    .receipt-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .receipt-dashed {
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
-    }
-
-    .screenshot-banner {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--emerald-border);
-      background: rgba(16, 185, 129, 0.16);
-      color: #d1fae5;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .receipt-actions {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .btn-sec {
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      background: var(--bg);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-sec:hover {
-      background: var(--card-hover);
-    }
-
-    .btn-pri {
-      padding: 11px 12px;
+    .btn-primary {
+      background: var(--emerald);
+      color: #052e16;
       border: none;
       border-radius: 10px;
-      background: var(--emerald);
-      color: #09090b;
-      font-size: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
       font-weight: 800;
+      transition: background 0.15s ease;
     }
 
-    .btn-pri:hover {
+    .btn-primary:hover {
       background: var(--emerald-hover);
     }
 
-    @media (max-width: 920px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .summary {
-        position: static;
-      }
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    @media (max-width: 640px) {
-      .desktop-badge {
-        display: none;
-      }
-      .mobile-badge {
-        display: flex;
-      }
-      .pkg-grid,
-      .items-grid,
-      .form-grid,
-      .receipt-actions {
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary:hover {
+      border-color: #3f3f46;
+    }
+
+    /* Trade Rates Table */
+    .rates-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .rate-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .rate-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .rate-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .receipt-box {
+      background: var(--bg);
+      border: 1px dashed var(--emerald-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+      color: #d4d4d8;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    @media (max-width: 600px) {
+      .payment-toggle,
+      .modal-actions {
         grid-template-columns: 1fr;
-      }
-      .pkg-card.span-2 {
-        grid-column: span 1;
-      }
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span id="toast-text">Copied!</span>
-  </div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="#" class="brand" aria-label="Bamboozle Market">
-        <svg class="brand-svg" viewBox="0 0 112 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M14 8H39C47.5 8 53 12.2 53 19.2C53 23.6 50.4 26.8 46.2 28C51.6 29.2 55 33 55 38.4C55 46 48.8 50 39.5 50H14V8ZM23 24.5H37.2C41.8 24.5 44.2 22.8 44.2 19.5C44.2 16.3 41.8 14.8 37.2 14.8H23V24.5ZM23 43.2H38.4C43.2 43.2 45.8 41.3 45.8 37.6C45.8 34 43.2 31.8 38.4 31.8H23V43.2Z" fill="#FFFFFF"/>
-          <path d="M44 50V8H54.5L68 29.5L81.5 8H92V50H82.8V23L69.8 43.2H66.2L53.2 23V50H44Z" fill="#10B981" stroke="#09090B" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M44 14.8H51.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
-        </svg>
-        <span class="brand-text">Bamboozle Market</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <img
+          src="./logo.png"
+          alt="BM Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="brand-fallback" style="display: none;">BM</div>
+        <div class="brand-text">
+          <strong>Bamboozle Market</strong>
+          <span>BlockSpin Cash Moneydrops</span>
+        </div>
       </a>
 
-      <div class="live-badge desktop-badge">
+      <a href="https://discord.gg/TEKcn35G" target="_blank" rel="noopener noreferrer" class="header-total">
         <span class="dot"></span>
-        <span>Dropping on your Main &middot; Staff Online</span>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:8px;">
-        <a href="https://discord.gg/TEKcn35G" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--border-light);background:var(--card);color:var(--text);text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </svg>
-          <span>Join Discord</span>
-        </a>
-        <a href="#order-summary" class="header-total">
-          <span id="nav-total">42 RPGs</span>
-        </a>
-      </div>
+        <span>Discord Live</span>
+      </a>
     </div>
   </header>
 
-  <!-- Main -->
-  <main class="main">
-    <div class="mobile-badge">
-      <div class="live-badge">
+  <main class="container">
+    <section class="hero">
+      <div class="badge">
         <span class="dot"></span>
-        <span>Dropping on your Main &middot; Staff Online</span>
+        <span>Dropping on your Main</span>
       </div>
+      <h1>BlockSpin Cash <span>Moneydrops</span></h1>
+      <p>
+        Fast, clean moneydrops directly on your main account. Pay exclusively via
+        <strong>In-Game Item Trades (RPGs &amp; Anacondas)</strong> or <strong>Apple Pay</strong>.
+      </p>
+    </section>
+
+    <div class="section-title">1. Select Payment Method</div>
+    <div class="payment-toggle">
+      <button type="button" class="pay-btn active" id="pay-items" data-method="items">
+        <strong>In-Game Item Trades</strong>
+        <span>RPGs &amp; Anacondas accepted</span>
+      </button>
+      <button type="button" class="pay-btn" id="pay-apple" data-method="apple">
+        <strong>Apple Pay</strong>
+        <span>Fast checkout via Discord ticket</span>
+      </button>
     </div>
 
-    <div class="layout">
-      <div class="left">
-        <!-- Hero -->
-        <section class="card">
-          <div class="tags">
-            <span class="tag tag-emerald"><span class="dot" style="width:6px;height:6px;margin-right:6px;"></span>Live &amp; Open for Trades &middot; Dropping on your Main</span>
-            <span class="tag">BlockSpin Cash</span>
-            <span class="tag">Item Trades Only</span>
-          </div>
-          <h1 class="hero-title">BlockSpin Cash &mdash; In-Game Item Trades</h1>
-          <p class="hero-sub">
-            Trade your <strong style="color:#fff;">RPGs</strong> or <strong style="color:#fff;">Anacondas</strong> directly for BlockSpin Cash &mdash; <strong style="color:#34d399;">Dropping on your Main</strong>. No password required.
-          </p>
-        </section>
+    <div class="section-title">2. Choose Drop Packages</div>
+    <section class="packages" id="packages-grid"></section>
 
-        <!-- Step 1 -->
-        <section class="card">
-          <div class="step-head">
-            <div class="step-head-left">
-              <span class="step-num">1</span>
-              <h2 class="step-title">Select BlockSpin Cash Package</h2>
-            </div>
-            <span class="step-note">Dropping on your Main</span>
-          </div>
-
-          <div class="pkg-grid">
-            <button type="button" id="pkg-1m" class="pkg-card" onclick="selectPackage('1m')">
-              <div>
-                <div class="pkg-name-row">
-                  <span class="pkg-name">1M Cash</span>
-                </div>
-                <div class="pkg-meta">Anacondas N/A</div>
-              </div>
-              <div class="pkg-right">
-                <div>
-                  <span class="pkg-price">3 RPGs</span>
-                  <span class="pkg-drop">RPGs only</span>
-                </div>
-                <span class="pkg-check">&#10003;</span>
-              </div>
-            </button>
-
-            <button type="button" id="pkg-3m" class="pkg-card" onclick="selectPackage('3m')">
-              <div>
-                <div class="pkg-name-row">
-                  <span class="pkg-name">3M Cash</span>
-                </div>
-                <div class="pkg-meta"><strong>2 Anacondas</strong> or <strong>14 RPGs</strong></div>
-              </div>
-              <div class="pkg-right">
-                <div>
-                  <span class="pkg-price">14 RPGs</span>
-                  <span class="pkg-drop">or 2 Anacondas</span>
-                </div>
-                <span class="pkg-check">&#10003;</span>
-              </div>
-            </button>
-
-            <button type="button" id="pkg-5m" class="pkg-card" onclick="selectPackage('5m')">
-              <div>
-                <div class="pkg-name-row">
-                  <span class="pkg-name">5M Cash</span>
-                </div>
-                <div class="pkg-meta"><strong>4 Anacondas</strong> or <strong>28 RPGs</strong></div>
-              </div>
-              <div class="pkg-right">
-                <div>
-                  <span class="pkg-price">28 RPGs</span>
-                  <span class="pkg-drop">or 4 Anacondas</span>
-                </div>
-                <span class="pkg-check">&#10003;</span>
-              </div>
-            </button>
-
-            <button type="button" id="pkg-8m" class="pkg-card active" onclick="selectPackage('8m')">
-              <div>
-                <div class="pkg-name-row">
-                  <span class="pkg-name">8M Cash</span>
-                  <span class="pkg-badge pkg-badge-best">BEST VALUE</span>
-                </div>
-                <div class="pkg-meta"><strong>6 Anacondas</strong> or <strong>42 RPGs</strong></div>
-              </div>
-              <div class="pkg-right">
-                <div>
-                  <span class="pkg-price">42 RPGs</span>
-                  <span class="pkg-drop">or 6 Anacondas</span>
-                </div>
-                <span class="pkg-check">&#10003;</span>
-              </div>
-            </button>
-
-            <button type="button" id="pkg-10m" class="pkg-card span-2" onclick="selectPackage('10m')">
-              <div>
-                <div class="pkg-name-row">
-                  <span class="pkg-name">10M Cash</span>
-                  <span class="pkg-badge">High Roller</span>
-                </div>
-                <div class="pkg-meta"><strong>8 Anacondas</strong> or <strong>56 RPGs</strong></div>
-              </div>
-              <div class="pkg-right">
-                <div>
-                  <span class="pkg-price">56 RPGs</span>
-                  <span class="pkg-drop">or 8 Anacondas</span>
-                </div>
-                <span class="pkg-check">&#10003;</span>
-              </div>
-            </button>
-          </div>
-
-          <div class="qty-bar">
-            <div>
-              <span class="qty-title">Quantity</span>
-              <span id="qty-summary" class="qty-sub">1&times; 8M Cash = 8M Total Cash</span>
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease quantity">&minus;</button>
-              <span id="qty-val" class="qty-val">1</span>
-              <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Step 2: Item Trade Selector Only -->
-        <section class="card">
-          <div class="step-head">
-            <div class="step-head-left">
-              <span class="step-num">2</span>
-              <h2 class="step-title">Select Trade Item</h2>
-            </div>
-            <span class="step-note">RPGs or Anacondas</span>
-          </div>
-
-          <div class="items-grid">
-            <button type="button" id="item-rpg" class="item-btn active" onclick="setItem('rpg')">
-              <span class="item-title">RPGs</span>
-              <span id="item-rpg-sub" class="item-sub">42 RPGs total</span>
-            </button>
-            <button type="button" id="item-anaconda" class="item-btn" onclick="setItem('anaconda')">
-              <span class="item-title">Anacondas</span>
-              <span id="item-anaconda-sub" class="item-sub">6 Anacondas total</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Step 3 -->
-        <section class="card">
-          <div class="step-head">
-            <div class="step-head-left">
-              <span class="step-num">3</span>
-              <h2 class="step-title">Delivery Details</h2>
-            </div>
-            <span class="step-note">Dropping on your Main</span>
-          </div>
-
-          <div class="form-grid">
-            <div>
-              <label for="roblox-input" class="label">
-                <span>Roblox Username</span>
-                <span class="req">Required *</span>
-              </label>
-              <input id="roblox-input" type="text" class="input" placeholder="Your Main Roblox username" autocomplete="off" />
-              <p id="err-roblox" class="err-text hidden">Please enter your Roblox Username.</p>
-            </div>
-            <div>
-              <label for="discord-input" class="label">
-                <span>Discord Username</span>
-                <span class="req">Required *</span>
-              </label>
-              <input id="discord-input" type="text" class="input" placeholder="e.g. @username" autocomplete="off" />
-              <p id="err-discord" class="err-text hidden">Please enter your Discord Username.</p>
-            </div>
-          </div>
-
-          <div class="check-box">
-            <label for="confirm-check" class="check-label">
-              <input id="confirm-check" type="checkbox" />
-              <span>I confirm <strong style="color:#34d399;">Dropping on your Main</strong> &amp; I will record uncut video proof.</span>
-            </label>
-            <p id="err-check" class="err-text hidden" style="padding-left:26px;">Please check the confirmation box to continue.</p>
-          </div>
-        </section>
+    <section class="summary">
+      <div class="summary-info">
+        <strong id="summary-cash" class="mono">$0 Cash</strong>
+        <span id="summary-meta">Select at least one package to generate your trade receipt.</span>
       </div>
-
-      <!-- Sticky Summary -->
-      <aside id="order-summary" class="card summary">
-        <div class="summary-head">
-          <h3 class="summary-title">Trade Summary</h3>
-          <span class="stock-pill">In Stock</span>
-        </div>
-
-        <div class="sum-rows">
-          <div class="sum-row">
-            <span class="sum-k">Package</span>
-            <span id="sum-pkg" class="sum-v emerald">8M Cash (Dropping on your Main)</span>
-          </div>
-          <div class="sum-row">
-            <span class="sum-k">Quantity</span>
-            <span id="sum-qty" class="sum-v mono">1&times;</span>
-          </div>
-          <div class="sum-row">
-            <span class="sum-k">Trade Item</span>
-            <span id="sum-method" class="sum-v">RPGs</span>
-          </div>
-          <div class="sum-total">
-            <span style="font-size:14px;font-weight:700;color:#d4d4d8;">Total Trade Cost</span>
-            <span id="sum-total" class="sum-total-val">42 RPGs</span>
-          </div>
-        </div>
-
-        <button type="button" id="cta-btn" class="cta-btn" onclick="handleCheckout()">
-          <span>Generate Trade Receipt</span>
-          <span>&rarr;</span>
-        </button>
-
-        <div class="sum-notes">
-          <div><strong style="color:#f4f4f5;">Dropping on your Main:</strong> Direct in-game drop. No password required.</div>
-          <div><strong style="color:#f4f4f5;">Video Proof:</strong> Record from opening the ticket through the balance check.</div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- How It Works -->
-    <section class="card info-section">
-      <h2 class="section-heading">How It Works</h2>
-      <div class="steps-grid">
-        <div class="how-card">
-          <span class="how-num">1</span>
-          <h3 class="how-title">Pick Cash &amp; Trade Item</h3>
-          <p class="how-desc">Select your BlockSpin Cash package, adjust quantity, and choose RPGs or Anacondas.</p>
-        </div>
-        <div class="how-card">
-          <span class="how-num">2</span>
-          <h3 class="how-title">Generate Trade Receipt</h3>
-          <p class="how-desc">Enter your Roblox &amp; Discord usernames to get your screenshot-ready Item Trade Receipt with Trade ID.</p>
-        </div>
-        <div class="how-card">
-          <span class="how-num">3</span>
-          <h3 class="how-title">Open Ticket &amp; Get Dropped</h3>
-          <p class="how-desc">Send the screenshot in a Discord ticket. Staff joins your server for Dropping on your Main.</p>
-        </div>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="clear-btn">Clear</button>
+        <button type="button" class="btn-primary" id="receipt-btn" disabled>Generate Trade Receipt</button>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="card info-section">
-      <h2 class="section-heading">Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item open" id="faq-0">
-          <button type="button" class="faq-btn" onclick="toggleFaq(0)">
-            <span>Do you need my Roblox password?</span>
-            <span class="faq-icon" id="faq-icon-0">&minus;</span>
-          </button>
-          <div class="faq-body">
-            Never. Every trade is <strong>Dropping on your Main</strong> directly in-game while you are on your own account.
-          </div>
+    <section class="rates-box">
+      <div class="section-title" style="margin-bottom: 4px;">Accepted Payment Rules</div>
+      <div class="rates-grid">
+        <div class="rate-item">
+          <strong>RPG Trades</strong>
+          <span>Accepted at current market rate. Open a ticket in Discord to lock your trade.</span>
         </div>
-
-        <div class="faq-item" id="faq-1">
-          <button type="button" class="faq-btn" onclick="toggleFaq(1)">
-            <span>Why can't I select Anacondas for 1M Cash?</span>
-            <span class="faq-icon" id="faq-icon-1">+</span>
-          </button>
-          <div class="faq-body">
-            1M Cash is traded strictly for <strong>3 RPGs</strong>. Anacondas are available starting from <strong>3M Cash (2 Anacondas)</strong>.
-          </div>
+        <div class="rate-item">
+          <strong>Anaconda Trades</strong>
+          <span>Accepted individually or combined with RPGs for larger cash drops.</span>
         </div>
-
-        <div class="faq-item" id="faq-2">
-          <button type="button" class="faq-btn" onclick="toggleFaq(2)">
-            <span>How fast is the drop after I open a Discord ticket?</span>
-            <span class="faq-icon" id="faq-icon-2">+</span>
-          </button>
-          <div class="faq-body">
-            As soon as a staff member claims your ticket with your Item Trade Receipt screenshot, we coordinate a server and complete the trade right away.
-          </div>
-        </div>
-
-        <div class="faq-item" id="faq-3">
-          <button type="button" class="faq-btn" onclick="toggleFaq(3)">
-            <span>Do I need to record video proof?</span>
-            <span class="faq-icon" id="faq-icon-3">+</span>
-          </button>
-          <div class="faq-body">
-            Yes. Please record an uncut video from opening the trade in-game all the way through your final BlockSpin Cash balance check.
-          </div>
+        <div class="rate-item">
+          <strong>Apple Pay</strong>
+          <span>Confirm your exact amount and send via Apple Pay once your ticket is ready.</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="brand">
-          <svg class="brand-svg" style="width:56px;height:32px;" viewBox="0 0 112 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 8H39C47.5 8 53 12.2 53 19.2C53 23.6 50.4 26.8 46.2 28C51.6 29.2 55 33 55 38.4C55 46 48.8 50 39.5 50H14V8ZM23 24.5H37.2C41.8 24.5 44.2 22.8 44.2 19.5C44.2 16.3 41.8 14.8 37.2 14.8H23V24.5ZM23 43.2H38.4C43.2 43.2 45.8 41.3 45.8 37.6C45.8 34 43.2 31.8 38.4 31.8H23V43.2Z" fill="#FFFFFF"/>
-            <path d="M44 50V8H54.5L68 29.5L81.5 8H92V50H82.8V23L69.8 43.2H66.2L53.2 23V50H44Z" fill="#10B981" stroke="#09090B" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M44 14.8H51.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
-          </svg>
-          <span class="brand-text">Bamboozle Market</span>
-        </div>
+  <!-- Trade Receipt Modal -->
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Trade Receipt</h2>
+        <button type="button" class="close-btn" id="close-modal" aria-label="Close">&times;</button>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;font-size:11px;color:var(--dim);">
-        <a href="https://discord.gg/TEKcn35G" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-hover);font-weight:700;text-decoration:none;">Join our Discord</a>
-        <span>&copy; 2026 Bamboozle Market &middot; Official Storefront</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Screenshot-Ready Item Trade Receipt Modal -->
-  <div id="receipt-modal" class="overlay" role="dialog" aria-modal="true">
-    <div class="modal-wrap">
-      <div class="receipt-box">
-        <div class="receipt-top">
-          <div class="brand" style="align-items:flex-start;">
-            <svg class="brand-svg" style="width:56px;height:32px;" viewBox="0 0 112 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 8H39C47.5 8 53 12.2 53 19.2C53 23.6 50.4 26.8 46.2 28C51.6 29.2 55 33 55 38.4C55 46 48.8 50 39.5 50H14V8ZM23 24.5H37.2C41.8 24.5 44.2 22.8 44.2 19.5C44.2 16.3 41.8 14.8 37.2 14.8H23V24.5ZM23 43.2H38.4C43.2 43.2 45.8 41.3 45.8 37.6C45.8 34 43.2 31.8 38.4 31.8H23V43.2Z" fill="#FFFFFF"/>
-              <path d="M44 50V8H54.5L68 29.5L81.5 8H92V50H82.8V23L69.8 43.2H66.2L53.2 23V50H44Z" fill="#10B981" stroke="#09090B" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M44 14.8H51.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
-            </svg>
-            <span class="brand-text">Bamboozle Market</span>
-          </div>
-          <div style="text-align:right;">
-            <span class="receipt-badge">ITEM TRADE RECEIPT</span>
-            <span id="rc-time" class="receipt-time">--</span>
-          </div>
-        </div>
-
-        <div class="receipt-id-card">
-          <div>
-            <span class="receipt-id-label">Order / Trade ID</span>
-            <span id="rc-id" class="receipt-id">BM-0000-0000</span>
-          </div>
-          <button type="button" class="mini-btn" onclick="copyId()">Copy ID</button>
-        </div>
-
-        <div class="receipt-rows">
-          <div class="receipt-row">
-            <span class="sum-k">Requested Cash</span>
-            <span id="rc-cash" class="sum-v">1x 8M Cash (Dropping on your Main)</span>
-          </div>
-          <div class="receipt-row">
-            <span class="sum-k">Total Trade Cost</span>
-            <span id="rc-total" class="sum-v emerald mono" style="font-size:15px;">42 RPGs</span>
-          </div>
-          <div class="receipt-row receipt-dashed">
-            <span class="sum-k">Roblox Username</span>
-            <span id="rc-roblox" class="sum-v mono">-</span>
-          </div>
-          <div class="receipt-row">
-            <span class="sum-k">Discord Username</span>
-            <span id="rc-discord" class="sum-v mono">-</span>
-          </div>
-        </div>
-
-        <div class="screenshot-banner">
-          <div>Take a screenshot of this receipt, open a ticket in our Discord, and send it in!</div>
-          <a href="https://discord.gg/TEKcn35G" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:8px;border:1px solid var(--emerald-border);background:var(--emerald);color:#09090b;font-size:11px;font-weight:800;text-decoration:none;">
-            <span>Open Discord Server</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <div class="receipt-actions">
-          <button type="button" class="btn-sec" onclick="copySummary()">Copy Ticket Summary</button>
-          <button type="button" class="btn-pri" onclick="closeModal()">Close</button>
-        </div>
+      <div class="receipt-box mono" id="receipt-text"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="copy-receipt">Copy Receipt</button>
+        <a href="https://discord.gg/TEKcn35G" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open Discord</a>
       </div>
     </div>
   </div>
 
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
   <script>
-    var PACKAGES = {
-      '1m':  { label: '1M Cash',  amountM: 1,  rpgs: 3,  anacondas: null },
-      '3m':  { label: '3M Cash',  amountM: 3,  rpgs: 14, anacondas: 2 },
-      '5m':  { label: '5M Cash',  amountM: 5,  rpgs: 28, anacondas: 4 },
-      '8m':  { label: '8M Cash',  amountM: 8,  rpgs: 42, anacondas: 6 },
-      '10m': { label: '10M Cash', amountM: 10, rpgs: 56, anacondas: 8 }
-    };
+    const DISCORD_INVITE = "https://discord.gg/TEKcn35G";
 
-    var PKG_IDS = ['1m', '3m', '5m', '8m', '10m'];
-
-    var state = {
-      pkgId: '8m',
-      qty: 1,
-      item: 'rpg',
-      orderId: 'BM-0000-0000',
-      timestamp: ''
-    };
-
-    var toastTimer = null;
-
-    function getTotalText() {
-      var p = PACKAGES[state.pkgId];
-      if (state.item === 'anaconda' && p.anacondas !== null) {
-        return (p.anacondas * state.qty) + ' Anacondas';
+    const PACKAGES = [
+      {
+        id: "starter",
+        name: "Starter Drop",
+        cash: 100000,
+        tag: "Starter",
+        popular: false,
+        itemText: "RPG / Anaconda trade",
+        appleText: "Apple Pay (Discord quote)",
+        desc: "Quick top-up dropped directly on your main account."
+      },
+      {
+        id: "growth",
+        name: "Mid Drop",
+        cash: 250000,
+        tag: "Popular",
+        popular: true,
+        itemText: "RPG / Anaconda trade",
+        appleText: "Apple Pay (Discord quote)",
+        desc: "Balanced drop for gear, upgrades, or flips."
+      },
+      {
+        id: "pro",
+        name: "High Roller",
+        cash: 500000,
+        tag: "Best Value",
+        popular: false,
+        itemText: "Multi-item RPG / Anaconda",
+        appleText: "Apple Pay (Discord quote)",
+        desc: "Priority drop session on your main account."
+      },
+      {
+        id: "whale",
+        name: "Max Stack",
+        cash: 1000000,
+        tag: "Bulk",
+        popular: false,
+        itemText: "Bulk RPG / Anaconda",
+        appleText: "Apple Pay (Discord quote)",
+        desc: "Full bulk drop coordinated 1-on-1 in Discord."
       }
-      return (p.rpgs * state.qty) + ' RPGs';
-    }
+    ];
 
-    function updateUI() {
-      var p = PACKAGES[state.pkgId];
-      var totalM = p.amountM * state.qty;
+    let paymentMethod = "items";
+    const cart = {};
 
-      for (var i = 0; i < PKG_IDS.length; i++) {
-        var id = PKG_IDS[i];
-        var el = document.getElementById('pkg-' + id);
-        if (el) {
-          el.className = 'pkg-card' + (id === '10m' ? ' span-2' : '') + (id === state.pkgId ? ' active' : '');
-        }
-      }
+    const packagesGrid = document.getElementById("packages-grid");
+    const summaryCash = document.getElementById("summary-cash");
+    const summaryMeta = document.getElementById("summary-meta");
+    const receiptBtn = document.getElementById("receipt-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const receiptModal = document.getElementById("receipt-modal");
+    const receiptText = document.getElementById("receipt-text");
+    const closeModalBtn = document.getElementById("close-modal");
+    const copyReceiptBtn = document.getElementById("copy-receipt");
+    const toastEl = document.getElementById("toast");
 
-      document.getElementById('qty-val').textContent = state.qty;
-      document.getElementById('qty-summary').textContent = state.qty + 'x ' + p.label + ' = ' + totalM + 'M Total Cash';
-
-      var btnRpg = document.getElementById('item-rpg');
-      var btnAna = document.getElementById('item-anaconda');
-      var subAna = document.getElementById('item-anaconda-sub');
-
-      document.getElementById('item-rpg-sub').textContent = (p.rpgs * state.qty) + ' RPGs total';
-
-      if (p.anacondas === null) {
-        state.item = 'rpg';
-        btnAna.disabled = true;
-        btnAna.className = 'item-btn';
-        subAna.textContent = 'Not available for 1M';
-        subAna.className = 'item-sub warn';
-      } else {
-        btnAna.disabled = false;
-        subAna.textContent = (p.anacondas * state.qty) + ' Anacondas total';
-        subAna.className = 'item-sub';
-      }
-
-      btnRpg.className = 'item-btn' + (state.item === 'rpg' ? ' active' : '');
-      if (!btnAna.disabled) {
-        btnAna.className = 'item-btn' + (state.item === 'anaconda' ? ' active' : '');
-      }
-
-      var totalText = getTotalText();
-      document.getElementById('nav-total').textContent = totalText;
-      document.getElementById('sum-pkg').textContent = p.label + ' (Dropping on your Main)';
-      document.getElementById('sum-qty').textContent = state.qty + 'x';
-      document.getElementById('sum-method').textContent = state.item === 'anaconda' ? 'Anacondas' : 'RPGs';
-      document.getElementById('sum-total').textContent = totalText;
-    }
-
-    function selectPackage(key) {
-      state.pkgId = key;
-      updateUI();
-    }
-
-    function changeQty(delta) {
-      var next = state.qty + delta;
-      if (next < 1) next = 1;
-      if (next > 20) next = 20;
-      state.qty = next;
-      updateUI();
-    }
-
-    function setItem(item) {
-      if (item === 'anaconda' && PACKAGES[state.pkgId].anacondas === null) {
-        return;
-      }
-      state.item = item;
-      updateUI();
-    }
-
-    function toggleFaq(index) {
-      var item = document.getElementById('faq-' + index);
-      var icon = document.getElementById('faq-icon-' + index);
-      if (!item || !icon) return;
-      var isOpen = item.className.indexOf('open') !== -1;
-      if (isOpen) {
-        item.className = 'faq-item';
-        icon.innerHTML = '+';
-      } else {
-        item.className = 'faq-item open';
-        icon.innerHTML = '&minus;';
-      }
-    }
-
-    function generateOrderId() {
-      var a = Math.floor(1000 + Math.random() * 9000);
-      var b = Math.floor(1000 + Math.random() * 9000);
-      return 'BM-' + a + '-' + b;
-    }
-
-    function handleCheckout() {
-      var rEl = document.getElementById('roblox-input');
-      var dEl = document.getElementById('discord-input');
-      var cEl = document.getElementById('confirm-check');
-      var rVal = rEl.value.trim();
-      var dVal = dEl.value.trim();
-      var ok = true;
-
-      if (!rVal) {
-        rEl.className = 'input err';
-        document.getElementById('err-roblox').className = 'err-text';
-        ok = false;
-      } else {
-        rEl.className = 'input';
-        document.getElementById('err-roblox').className = 'err-text hidden';
-      }
-
-      if (!dVal) {
-        dEl.className = 'input err';
-        document.getElementById('err-discord').className = 'err-text';
-        ok = false;
-      } else {
-        dEl.className = 'input';
-        document.getElementById('err-discord').className = 'err-text hidden';
-      }
-
-      if (!cEl.checked) {
-        document.getElementById('err-check').className = 'err-text';
-        ok = false;
-      } else {
-        document.getElementById('err-check').className = 'err-text hidden';
-      }
-
-      if (!ok) return;
-
-      var p = PACKAGES[state.pkgId];
-      var totalM = p.amountM * state.qty;
-      state.orderId = generateOrderId();
-      state.timestamp = new Date().toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-
-      document.getElementById('rc-time').textContent = state.timestamp;
-      document.getElementById('rc-id').textContent = state.orderId;
-      document.getElementById('rc-cash').textContent =
-        state.qty + 'x ' + p.label + ' (' + totalM + 'M Total — Dropping on your Main)';
-      document.getElementById('rc-total').textContent = getTotalText();
-      document.getElementById('rc-roblox').textContent = rVal;
-      document.getElementById('rc-discord').textContent = dVal;
-      document.getElementById('receipt-modal').className = 'overlay open';
-    }
-
-    function closeModal() {
-      document.getElementById('receipt-modal').className = 'overlay';
+    function formatMoney(num) {
+      return "$" + num.toLocaleString("en-US");
     }
 
     function showToast(msg) {
-      var t = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      t.className = 'toast show';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        t.className = 'toast';
-      }, 2200);
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
     }
 
-    function copyText(text, msg) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg);
-      } catch (e) {
-        showToast('Please copy manually.');
+    function renderPackages() {
+      packagesGrid.innerHTML = "";
+      PACKAGES.forEach((pkg) => {
+        const qty = cart[pkg.id] || 0;
+        const card = document.createElement("div");
+        card.className = "card" + (qty > 0 ? " selected" : "");
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="pkg-tag ${pkg.popular ? "popular" : ""}">${pkg.tag}</span>
+            <span class="mono" style="font-size:12px;color:#a1a1aa;">${pkg.name}</span>
+          </div>
+          <div class="pkg-cash mono">${formatMoney(pkg.cash)}</div>
+          <div class="pkg-rate">${paymentMethod === "items" ? pkg.itemText : pkg.appleText}</div>
+          <p class="pkg-desc">${pkg.desc}</p>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-action="dec" data-id="${pkg.id}">&minus;</button>
+            <span class="step-qty mono">${qty}</span>
+            <button type="button" class="step-btn" data-action="inc" data-id="${pkg.id}">+</button>
+          </div>
+        `;
+        packagesGrid.appendChild(card);
+      });
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let totalCash = 0;
+      let totalItems = 0;
+      PACKAGES.forEach((pkg) => {
+        const qty = cart[pkg.id] || 0;
+        totalCash += pkg.cash * qty;
+        totalItems += qty;
+      });
+
+      summaryCash.textContent = `${formatMoney(totalCash)} Cash`;
+      if (totalItems === 0) {
+        summaryMeta.textContent = "Select at least one package to generate your trade receipt.";
+        receiptBtn.disabled = true;
+      } else {
+        const label = paymentMethod === "items" ? "In-Game Items (RPGs & Anacondas)" : "Apple Pay";
+        summaryMeta.textContent = `${totalItems} package(s) selected • Payment: ${label} • Dropping on your Main`;
+        receiptBtn.disabled = false;
       }
-      document.body.removeChild(ta);
     }
 
-    function copyId() {
-      copyText(state.orderId, 'Copied ' + state.orderId);
-    }
-
-    function copySummary() {
-      var p = PACKAGES[state.pkgId];
-      var totalM = p.amountM * state.qty;
-      var lines = [
-        'BAMBOOZLE MARKET — ITEM TRADE RECEIPT',
-        'Order / Trade ID: ' + state.orderId,
-        'Date: ' + state.timestamp,
-        'Requested Cash: ' + state.qty + 'x ' + p.label + ' (' + totalM + 'M Total)',
-        'Delivery: Dropping on your Main',
-        'Total Trade Cost: ' + getTotalText(),
-        'Roblox Username: ' + document.getElementById('roblox-input').value.trim(),
-        'Discord Username: ' + document.getElementById('discord-input').value.trim()
+    function buildReceiptText() {
+      const lines = [
+        "=== BAMBOOZLE MARKET RECEIPT ===",
+        "Delivery: Dropping on your Main",
+        `Payment: ${paymentMethod === "items" ? "In-Game Item Trades (RPGs & Anacondas)" : "Apple Pay"}`,
+        "--------------------------------"
       ];
-      copyText(lines.join('\n'), 'Ticket summary copied!');
+      let totalCash = 0;
+      PACKAGES.forEach((pkg) => {
+        const qty = cart[pkg.id] || 0;
+        if (qty > 0) {
+          const sub = pkg.cash * qty;
+          totalCash += sub;
+          lines.push(`${qty}x ${pkg.name} (${formatMoney(pkg.cash)}) = ${formatMoney(sub)}`);
+        }
+      });
+      lines.push("--------------------------------");
+      lines.push(`TOTAL CASH DROP: ${formatMoney(totalCash)}`);
+      lines.push(`Discord: ${DISCORD_INVITE}`);
+      return lines.join("\n");
     }
 
-    window.selectPackage = selectPackage;
-    window.changeQty = changeQty;
-    window.setItem = setItem;
-    window.toggleFaq = toggleFaq;
-    window.handleCheckout = handleCheckout;
-    window.closeModal = closeModal;
-    window.copyId = copyId;
-    window.copySummary = copySummary;
+    packagesGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".step-btn");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const current = cart[id] || 0;
+      if (action === "inc") {
+        cart[id] = current + 1;
+      } else if (action === "dec" && current > 0) {
+        cart[id] = current - 1;
+      }
+      renderPackages();
+    });
 
-    updateUI();
+    document.querySelectorAll(".pay-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pay-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        paymentMethod = btn.dataset.method;
+        renderPackages();
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      renderPackages();
+      showToast("Selection cleared");
+    });
+
+    receiptBtn.addEventListener("click", () => {
+      receiptText.textContent = buildReceiptText();
+      receiptModal.classList.remove("hidden");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      receiptModal.classList.add("hidden");
+    });
+
+    receiptModal.addEventListener("click", (e) => {
+      if (e.target === receiptModal) receiptModal.classList.add("hidden");
+    });
+
+    copyReceiptBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(receiptText.textContent);
+        showToast("Receipt copied! Paste it in Discord.");
+      } catch {
+        showToast("Select and copy the receipt manually.");
+      }
+    });
+
+    renderPackages();
   </script>
 </body>
 </html>
